@@ -59,18 +59,18 @@
         "watch:labextension": "jupyter-builder watch ."
     },
     "dependencies": {
-        "@jupyterlab/application": "^4.0.0",
-        "@jupyterlab/apputils": "^4.0.0",
-        "@jupyterlab/coreutils": "^6.0.0",
-        "@jupyterlab/services": "^7.0.0",
-        "@jupyterlab/settingregistry": "^4.0.0",
-        "@jupyterlab/ui-components": "^4.0.0",
+        "@jupyterlab/application": "^4.7.0",
+        "@jupyterlab/apputils": "^4.8.0",
+        "@jupyterlab/coreutils": "^6.7.0",
+        "@jupyterlab/services": "^7.7.0",
+        "@jupyterlab/settingregistry": "^4.7.0",
+        "@jupyterlab/ui-components": "^4.7.0",
         "react": "^18.2.0",
         "react-dom": "^18.2.0"
     },
     "devDependencies": {
         "@jupyter/builder": "^1.1.1",
-        "@jupyterlab/testutils": "^4.0.0",
+        "@jupyterlab/testutils": "^4.7.0",
         "@types/jest": "^29.2.0",
         "@types/json-schema": "^7.0.11",
         "@types/react": "^18.0.26",
