@@ -381,9 +381,10 @@ export class MCPToolsWebSocket {
     try {
       console.log(`Executing tool LOCALLY: ${toolId}`, parameters);
 
-      // Convert underscore-separated tool ID back to colon-separated command ID
-      // The tool ID was transformed from "console:create" to "console_create" during registration
-      const commandId = toolId.replace(/_/g, ':');
+      // Look up the original command ID saved by registerTools(). It cannot be
+      // rebuilt from the tool ID, as command IDs may contain underscores too.
+      const tool = this.widget.getTools().find(tool => tool.id === toolId);
+      const commandId = tool?.commandId ?? toolId;
 
       if (this.app.commands.hasCommand(commandId)) {
         const result = await this.app.commands.execute(commandId, parameters);
@@ -462,9 +463,8 @@ export class MCPToolsWebSocket {
     try {
       console.log(`Applying tool from server: ${toolId}`, parameters);
 
-      // Convert underscore-separated tool ID back to colon-separated command ID
-      // This reverses the transformation done in registerTools()
-      const commandId = toolId.replace(/_/g, ':');
+      // The server has already resolved the tool ID to the original command ID
+      const commandId = toolId;
 
       if (this.app.commands.hasCommand(commandId)) {
         const result = await this.app.commands.execute(commandId, parameters);
